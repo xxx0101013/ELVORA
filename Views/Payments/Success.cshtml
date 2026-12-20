@@ -1,0 +1,55 @@
+﻿@model ELVORA.Models.Booking
+
+@{
+    ViewData["Title"] = "Бронирование подтверждено";
+}
+
+<section class="success-section">
+    <div class="success-card">
+        <div class="success-icon">✓</div>
+
+        <span class="eyebrow">ELVORA</span>
+        <h1>Ваш отдых начинается!</h1>
+
+        <p>
+            Демонстрационная оплата успешно обработана.
+            Ваше бронирование подтверждено.
+        </p>
+
+        <div class="success-booking-info">
+            <div>
+                <span>Номер бронирования</span>
+                <strong>@Model.BookingNumber</strong>
+            </div>
+
+            <div>
+                <span>Номер</span>
+                <strong>@Model.Room?.Name</strong>
+            </div>
+
+            <div>
+                <span>Дата заезда</span>
+                <strong>@Model.CheckIn.ToString("dd.MM.yyyy")</strong>
+            </div>
+
+            <div>
+                <span>Дата выезда</span>
+                <strong>@Model.CheckOut.ToString("dd.MM.yyyy")</strong>
+            </div>
+
+            <div>
+                <span>Сумма</span>
+                <strong>@Model.TotalPrice.ToString("N0") ₽</strong>
+            </div>
+
+            <div>
+                <span>Статус</span>
+                <strong>@Model.Status</strong>
+            </div>
+        </div>
+
+        <a asp-controller="Home" asp-action="Index" class="btn-primary">
+            На главную
+        </a>
+    </div>
+</section>

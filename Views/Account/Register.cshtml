@@ -1,0 +1,69 @@
+﻿@model ELVORA.Models.ViewModels.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Регистрация";
+}
+
+<section class="page-hero page-hero-small">
+    <div class="page-hero-content">
+        <span class="eyebrow">СТАНЬТЕ ЧАСТЬЮ ELVORA</span>
+        <h1>Создание аккаунта</h1>
+        <p>Зарегистрируйтесь, чтобы удобно управлять бронированиями.</p>
+    </div>
+</section>
+
+<section class="form-section">
+    <div class="form-card auth-card">
+        <span class="eyebrow">РЕГИСТРАЦИЯ</span>
+        <h2>Создать аккаунт</h2>
+
+        <form asp-controller="Account" asp-action="Register" method="post">
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="All" class="validation-message"></div>
+
+            <div class="form-group">
+                <label asp-for="FirstName"></label>
+                <input asp-for="FirstName" class="form-control" placeholder="Ваше имя" />
+                <span asp-validation-for="FirstName" class="field-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="LastName"></label>
+                <input asp-for="LastName" class="form-control" placeholder="Ваша фамилия" />
+                <span asp-validation-for="LastName" class="field-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Email"></label>
+                <input asp-for="Email" class="form-control" placeholder="example@mail.ru" />
+                <span asp-validation-for="Email" class="field-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Password"></label>
+                <input asp-for="Password" class="form-control" placeholder="Не менее 8 символов" />
+                <span asp-validation-for="Password" class="field-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="ConfirmPassword"></label>
+                <input asp-for="ConfirmPassword" class="form-control" placeholder="Повторите пароль" />
+                <span asp-validation-for="ConfirmPassword" class="field-error"></span>
+            </div>
+
+            <button type="submit" class="btn-primary btn-full">
+                Зарегистрироваться
+            </button>
+        </form>
+
+        <p class="auth-switch">
+            Уже есть аккаунт?
+            <a asp-controller="Account" asp-action="Login">Войти</a>
+        </p>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

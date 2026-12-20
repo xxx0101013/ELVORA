@@ -1,0 +1,82 @@
+﻿@model IEnumerable<ELVORA.Models.Booking>
+
+@{
+    ViewData["Title"] = "Панель администратора";
+}
+
+<section class="page-hero page-hero-small">
+    <div class="page-hero-content">
+        <span class="eyebrow">УПРАВЛЕНИЕ ELVORA</span>
+        <h1>Панель администратора</h1>
+        <p>Основная информация о работе отеля.</p>
+    </div>
+</section>
+
+<section class="admin-section">
+    <div class="admin-stats">
+        <article class="admin-stat-card">
+            <span>Всего номеров</span>
+            <strong>@ViewBag.RoomsCount</strong>
+        </article>
+
+        <article class="admin-stat-card">
+            <span>Всего бронирований</span>
+            <strong>@ViewBag.BookingsCount</strong>
+        </article>
+
+        <article class="admin-stat-card">
+            <span>Ожидают оплаты</span>
+            <strong>@ViewBag.PendingBookings</strong>
+        </article>
+
+        <article class="admin-stat-card">
+            <span>Успешные платежи</span>
+            <strong>@(((decimal)ViewBag.TotalRevenue).ToString("N0")) ₽</strong>
+        </article>
+    </div>
+
+    <div class="section-heading admin-heading">
+        <span class="eyebrow">ПОСЛЕДНИЕ ЗАКАЗЫ</span>
+        <h2>Бронирования гостей</h2>
+    </div>
+
+    @if (Model.Any())
+    {
+        <div class="admin-table-wrap">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Номер</th>
+                        <th>Гость</th>
+                        <th>Комната</th>
+                        <th>Заезд</th>
+                        <th>Выезд</th>
+                        <th>Сумма</th>
+                        <th>Статус</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var booking in Model)
+                    {
+                        <tr>
+                            <td>@booking.BookingNumber</td>
+                            <td>@booking.GuestName</td>
+                            <td>@booking.Room?.Name</td>
+                            <td>@booking.CheckIn.ToString("dd.MM.yyyy")</td>
+                            <td>@booking.CheckOut.ToString("dd.MM.yyyy")</td>
+                            <td>@booking.TotalPrice.ToString("N0") ₽</td>
+                            <td>@booking.Status</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="empty-state">
+            <h3>Бронирований пока нет</h3>
+            <p>Здесь появятся заказы гостей.</p>
+        </div>
+    }
+</section>

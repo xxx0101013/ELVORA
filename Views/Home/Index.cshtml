@@ -1,0 +1,131 @@
+﻿@{
+    ViewData["Title"] = "ELVORA — гостиница среди леса";
+}
+
+<section class="elvora-hero">
+    <div class="hero-content">
+        <div class="hero-brand">ELVORA</div>
+        <div class="hero-subtitle">Гостиница</div>
+
+        <h1>Комфорт, природа<br />и забота о вас</h1>
+
+        <p>
+            Уютная гостиница в живописном месте,
+            где каждая деталь создана для вашего
+            спокойствия.
+        </p>
+
+        <a asp-controller="Rooms"
+           asp-action="Index"
+           class="hero-button">
+            Забронировать номер <span>→</span>
+        </a>
+    </div>
+</section>
+
+<section class="elvora-rooms" id="rooms">
+    <div class="section-heading">
+        <span></span>
+        <h2>Наши номера</h2>
+        <span></span>
+    </div>
+
+    <div class="room-gallery">
+
+        <article class="room-card">
+            <img src="/images/room-standard.jpg"
+                 alt="Стандартный номер" />
+            <div class="room-info">
+                <h3>Стандарт</h3>
+                <p>Уютный номер для комфортного отдыха.</p>
+                <a asp-controller="Rooms" asp-action="Index">
+                    Подробнее →
+                </a>
+            </div>
+        </article>
+
+        <article class="room-card">
+            <img src="/images/room-forest.jpg"
+                 alt="Номер с видом на лес" />
+            <div class="room-info">
+                <h3>С видом на лес</h3>
+                <p>Наслаждайтесь красотой природы прямо из окна.</p>
+                <a asp-controller="Rooms" asp-action="Index">
+                    Подробнее →
+                </a>
+            </div>
+        </article>
+
+        <article class="room-card">
+            <img src="/images/room-terrace.jpg"
+                 alt="Номер с террасой" />
+            <div class="room-info">
+                <h3>С террасой</h3>
+                <p>Свежий воздух и уютная терраса для вашего отдыха.</p>
+                <a asp-controller="Rooms" asp-action="Index">
+                    Подробнее →
+                </a>
+            </div>
+        </article>
+
+        <article class="room-card">
+            <img src="/images/room-suite.jpg"
+                 alt="Номер люкс" />
+            <div class="room-info">
+                <h3>Люкс</h3>
+                <p>Простор и элегантность для особенных моментов.</p>
+                <a asp-controller="Rooms" asp-action="Index">
+                    Подробнее →
+                </a>
+            </div>
+        </article>
+
+        <article class="room-card">
+            <img src="/images/room-family.jpg"
+                 alt="Семейный номер" />
+            <div class="room-info">
+                <h3>Семейный номер</h3>
+                <p>Комфорт для всей семьи в атмосфере уюта.</p>
+                <a asp-controller="Rooms" asp-action="Index">
+                    Подробнее →
+                </a>
+            </div>
+        </article>
+
+    </div>
+
+    <div class="all-rooms">
+        <a asp-controller="Rooms" asp-action="Index">
+            Посмотреть все номера →
+        </a>
+    </div>
+</section>
+
+<section class="elvora-about" id="about">
+    <div>
+        <span class="about-label">ELVORA HOTEL</span>
+        <h2>Пространство для вашего спокойствия</h2>
+        <p>
+            Место, где природа встречается с комфортом,
+            а каждый день становится возможностью
+            отдохнуть и восстановить силы.
+        </p>
+        <a asp-controller="Services" asp-action="Index">
+            Наши услуги →
+        </a>
+    </div>
+</section>
+
+<footer class="elvora-footer" id="contacts">
+    <div class="footer-logo">
+        <span>♣</span> ELVORA
+    </div>
+
+    <div class="footer-line"></div>
+
+    <p>Пространство для вашего спокойствия</p>
+
+    <a asp-controller="Home" asp-action="Index">
+        Главная
+    </a>
+</footer>

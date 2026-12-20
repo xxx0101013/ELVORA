@@ -1,0 +1,76 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — ELVORA</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="site-header">
+        <nav class="main-nav">
+            <a class="brand" asp-controller="Home" asp-action="Index">
+                <span class="brand-name">ELVORA</span>
+                <span class="brand-tagline">Пространство для вашего спокойствия</span>
+            </a>
+
+            <button class="nav-toggle" type="button"
+                    aria-label="Открыть меню"
+                    aria-expanded="false"
+                    id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="nav-links" id="navLinks">
+                <a asp-controller="Home" asp-action="Index">Главная</a>
+                <a asp-controller="Rooms" asp-action="Index">Номера</a>
+                <a asp-controller="Services" asp-action="Index">Услуги</a>
+
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a asp-controller="Account" asp-action="Index">Личный кабинет</a>
+                    <a asp-controller="Admin" asp-action="Index">Администрирование</a>
+                }
+                else
+                {
+                    <a asp-controller="Account" asp-action="Login">Войти</a>
+                    <a class="nav-register" asp-controller="Account" asp-action="Register">Регистрация</a>
+                }
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div>
+                <a class="footer-brand" asp-controller="Home" asp-action="Index">ELVORA</a>
+                <p>Пространство для вашего спокойствия</p>
+            </div>
+
+            <div class="footer-links">
+                <a asp-controller="Rooms" asp-action="Index">Номера</a>
+                <a asp-controller="Services" asp-action="Index">Услуги</a>
+                <a asp-controller="Home" asp-action="Privacy">Конфиденциальность</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            © @DateTime.Now.Year ELVORA. Все права защищены.
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

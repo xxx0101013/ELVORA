@@ -1,0 +1,66 @@
+﻿@model ELVORA.Models.Booking
+
+@{
+    ViewData["Title"] = "Детали бронирования";
+}
+
+<section class="page-hero page-hero-small">
+    <div class="page-hero-content">
+        <span class="eyebrow">ELVORA</span>
+        <h1>Ваше бронирование</h1>
+        <p>Информация о вашем проживании.</p>
+    </div>
+</section>
+
+<section class="content-section">
+    <div class="booking-details-card">
+        <div class="booking-status">
+            <span>Статус бронирования</span>
+            <strong>@Model.Status</strong>
+        </div>
+
+        <h2>@Model.Room?.Name</h2>
+        <p>Номер бронирования: <strong>@Model.BookingNumber</strong></p>
+
+        <div class="detail-facts">
+            <div>
+                <span>Гость</span>
+                <strong>@Model.GuestName</strong>
+            </div>
+
+            <div>
+                <span>Электронная почта</span>
+                <strong>@Model.GuestEmail</strong>
+            </div>
+
+            <div>
+                <span>Телефон</span>
+                <strong>@Model.GuestPhone</strong>
+            </div>
+
+            <div>
+                <span>Заезд</span>
+                <strong>@Model.CheckIn.ToString("dd.MM.yyyy")</strong>
+            </div>
+
+            <div>
+                <span>Выезд</span>
+                <strong>@Model.CheckOut.ToString("dd.MM.yyyy")</strong>
+            </div>
+
+            <div>
+                <span>Количество гостей</span>
+                <strong>@Model.GuestsCount</strong>
+            </div>
+
+            <div>
+                <span>Итоговая стоимость</span>
+                <strong>@Model.TotalPrice.ToString("N0") ₽</strong>
+            </div>
+        </div>
+
+        <a asp-controller="Rooms" asp-action="Index" class="btn-primary">
+            Вернуться к номерам
+        </a>
+    </div>
+</section>

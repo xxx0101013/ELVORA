@@ -1,0 +1,61 @@
+﻿@model ELVORA.Models.Room
+
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<section class="page-hero page-hero-small">
+    <div class="page-hero-content">
+        <span class="eyebrow">@Model.Category</span>
+        <h1>@Model.Name</h1>
+        <p>Ваше личное пространство для спокойного отдыха.</p>
+    </div>
+</section>
+
+<section class="room-details-section">
+    <div class="room-details-grid">
+        <div class="room-details-image">
+            <img src="@Model.ImageUrl" alt="@Model.Name" />
+        </div>
+
+        <div class="room-details-content">
+            <span class="eyebrow">НОМЕР ELVORA</span>
+            <h2>@Model.Name</h2>
+
+            <p>@Model.Description</p>
+
+            <div class="detail-facts">
+                <div>
+                    <span>Вместимость</span>
+                    <strong>До @Model.Capacity гостей</strong>
+                </div>
+
+                <div>
+                    <span>Стоимость проживания</span>
+                    <strong>@Model.PricePerNight.ToString("N0") ₽ / ночь</strong>
+                </div>
+
+                <div>
+                    <span>Доступность</span>
+                    <strong>@(Model.IsAvailable ? "Доступен для бронирования" : "Недоступен")</strong>
+                </div>
+            </div>
+
+            @if (Model.IsAvailable)
+            {
+                <a asp-controller="Bookings"
+                   asp-action="Create"
+                   asp-route-roomId="@Model.Id"
+                   class="btn-primary">
+                    Забронировать этот номер
+                </a>
+            }
+
+            <a asp-controller="Rooms"
+               asp-action="Index"
+               class="text-link">
+                ← Вернуться к номерам
+            </a>
+        </div>
+    </div>
+</section>

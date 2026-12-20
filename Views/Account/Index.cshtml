@@ -1,0 +1,78 @@
+﻿@model IEnumerable<ELVORA.Models.Booking>
+
+@{
+    ViewData["Title"] = "Личный кабинет";
+    var user = ViewBag.User as ELVORA.Models.ApplicationUser;
+}
+
+<section class="page-hero page-hero-small">
+    <div class="page-hero-content">
+        <span class="eyebrow">ЛИЧНОЕ ПРОСТРАНСТВО</span>
+        <h1>Личный кабинет</h1>
+        <p>Ваши бронирования и информация об аккаунте.</p>
+    </div>
+</section>
+
+<section class="account-section">
+    <div class="account-welcome">
+        <div>
+            <span class="eyebrow">ДОБРО ПОЖАЛОВАТЬ</span>
+            <h2>@user?.FirstName @user?.LastName</h2>
+            <p>@user?.Email</p>
+        </div>
+
+        <form asp-controller="Account" asp-action="Logout" method="post">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn-outline-dark">
+                Выйти
+            </button>
+        </form>
+    </div>
+
+    <div class="section-heading account-heading">
+        <span class="eyebrow">ВАШИ ПОЕЗДКИ</span>
+        <h2>История бронирований</h2>
+    </div>
+
+    @if (Model.Any())
+    {
+        <div class="account-bookings">
+            @foreach (var booking in Model)
+            {
+                <article class="account-booking-card">
+                    <div>
+                        <span class="eyebrow">БРОНИРОВАНИЕ № @booking.BookingNumber</span>
+                        <h3>@booking.Room?.Name</h3>
+                        <p>
+                            @booking.CheckIn.ToString("dd.MM.yyyy")
+                            — @booking.CheckOut.ToString("dd.MM.yyyy")
+                        </p>
+                        <p>Гостей: @booking.GuestsCount</p>
+                    </div>
+
+                    <div class="account-booking-side">
+                        <strong>@booking.TotalPrice.ToString("N0") ₽</strong>
+                        <span class="booking-status-label">@booking.Status</span>
+
+                        <a asp-controller="Bookings"
+                           asp-action="Details"
+                           asp-route-id="@booking.Id"
+                           class="text-link">
+                            Подробнее →
+                        </a>
+                    </div>
+                </article>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="empty-state">
+            <h3>У вас пока нет бронирований</h3>
+            <p>Выберите номер и запланируйте свой отдых.</p>
+            <a asp-controller="Rooms" asp-action="Index" class="btn-primary">
+                Посмотреть номера
+            </a>
+        </div>
+    }
+</section>
