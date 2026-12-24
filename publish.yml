@@ -1,4 +1,4 @@
-name: Build ELVORA
+name: Build and deploy ELVORA
 
 on:
   push:
@@ -7,8 +7,8 @@ on:
   workflow_dispatch:
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
+  build_and_deploy:
+    runs-on: windows-latest
 
     steps:
       - uses: actions/checkout@v4
@@ -17,8 +17,13 @@ jobs:
         with:
           dotnet-version: '10.0.x'
 
-      - name: Restore
-        run: dotnet restore ELVORA.csproj
+      - name: Publish
+        run: dotnet publish ELVORA.csproj -c Release -o ./publish
 
-      - name: Build
-        run: dotnet publish ELVORA.csproj -c Release -o publish
+      - name: Deploy
+        uses: rasmusbuchholdt/simply-web-deploy@2.1.0
+        with:
+          website-name: ${{ secrets.WEBSITE_NAME }}
+          server-computer-name: ${{ secrets.SERVER_COMPUTER_NAME }}
+          server-username: ${{ secrets.SERVER_USERNAME }}
+          server-password: ${{ secrets.SERVER_PASSWORD }}
